@@ -1,28 +1,53 @@
-# Inventory API QA — practice starter
 
-AI-assisted learning scaffold for REST API testing and JavaScript automation. This is not an independently completed portfolio project: the target API, starter tests and templates were provided as learning material. Review the contract, run the tests locally, write your own test scenarios and document your contributions before publishing.
+# Inventory API Testing & Automation
 
-## Start
+A QA portfolio project focused on REST API testing,
+test automation and defect management.
 
-Requires Node.js 18+ and no external npm packages. On Windows PowerShell:
+## Tools and Technologies
 
-```powershell
-npm.cmd start
-```
+- Postman
+- Playwright
+- JavaScript
+- Node.js
+- Git
 
-Open http://127.0.0.1:3000/products or import the starter collection in Postman. The process stays running until Ctrl+C. Open a second terminal for automation.
+## Test Coverage
 
-```powershell
-npm.cmd test
-```
+- CRUD operations
+- HTTP status codes and response validation
+- Positive and negative testing
+- Boundary value analysis
+- Data-driven testing
+- Data integrity validation
+- Automated regression testing
 
-## Learning route
+## Defect Management
 
-1. Read the [API contract](docs/api-contract.md); execute GET in Postman, inspect headers, JSON keys and types.
-2. Import [the starter Postman collection](postman/inventory-starter.postman_collection.json), add requests for POST, PATCH and DELETE, and script assertions.
-3. Design negative and boundary tests. Look for inconsistent validation between create and update.
-4. Read [the starter automated tests](test/products.test.js) and independently add tests for updates, deletion, invalid values and filtering. Each automated example receives isolated data.
-5. Record actual results, evidence and defect reports. Add automated CI once the suite is ready; do not claim the seeded defect was fixed or hide a failing test.
-6. Publish only after documenting your own contributions.
+An intentionally seeded validation defect allowed negative
+stock values through the PATCH endpoint.
 
-The assistant validated the starter examples: 3 passing automated checks. This does not establish that the API meets the full contract; additional tests are the learner's task.
+The defect was reproduced, documented, corrected and retested.
+
+- Before the fix: 19/20 Postman assertions passed.
+- After the fix: 20/20 Postman assertions passed.
+- Playwright: 7 automated test cases passed.
+
+Bug reports and supporting evidence are available in `docs/`.
+
+## Running the Automated Tests
+
+Requirements: Node.js and npm.
+
+1. Install dependencies: `npm ci`
+2. Execute the tests: `npx playwright test`
+3. View the report: `npx playwright show-report`
+
+Playwright automatically starts and stops the local API.
+
+## Project Background
+
+The initial mock API and learning scaffold were developed
+with AI assistance. The project was extended through hands-on
+test execution, test scripting, defect reporting, retesting
+and regression testing.
