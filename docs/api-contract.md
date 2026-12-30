@@ -1,6 +1,6 @@
 # Inventory API — contract
 
-Base URL for manual testing: `http://127.0.0.1:3000`. All records are fictional and stored in memory. Restarting resets the dataset. Automated examples start a fresh API instance on an available local port before each test.
+Base URL for manual testing: `http://127.0.0.1:3000`. All records are fictional and stored in memory. Restarting resets the dataset. The Node.js starter tests start a fresh API instance on an available local port before each test. Playwright starts one local API for its suite on port 3000.
 
 | Method | Endpoint | Expected result |
 | --- | --- | --- |
@@ -36,4 +36,4 @@ Example create request:
 {"name":"Desk lamp","category":"home","price":30,"stock":5}
 ```
 
-This is a local practice API, not a production inventory system. Authentication, real customer data and production security are out of scope. A validation defect has intentionally been seeded for discovery.
+This is a local practice API, not a production inventory system. Authentication, real customer data and production security are out of scope. An intentionally seeded negative-stock validation defect was discovered and corrected; see [BUG-001](BUG-001.md).

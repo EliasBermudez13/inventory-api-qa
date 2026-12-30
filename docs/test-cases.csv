@@ -1,4 +1,16 @@
-id,method,endpoint,scenario,expected,actual,status
-TC-001,GET,/products,List all products,200 and paginated items,,Not run
-TC-002,POST,/products,Create product with valid input,201 and correct stored data,,Not run
-TC-003,GET,/products/999,Retrieve unknown product,404 and error body,,Not run
+id,method,endpoint,scenario,expected,actual,status,suite
+TC-001,GET,/products,List products and validate response,200; JSON; items array; valid prices and stock; response under 1000 ms,All 8 named assertions passed,Pass,Postman
+TC-002,POST,/products,Create valid product,201; generated ID; matching data,All 3 named assertions passed,Pass,Postman
+TC-003,GET,/products/:id,Retrieve created product,200; matching ID; valid product fields,All 3 named assertions passed,Pass,Postman
+TC-004,PATCH,/products/:id,Update price and stock,200; unchanged ID; updated values,All 3 named assertions passed,Pass,Postman
+TC-005,PATCH,/products/:id,Reject stock of -1 (BUG-001),400,400 after fix; assertion passed,Pass,Postman
+TC-006,DELETE,/products/:id,Delete created product,204; empty response body,Both named assertions passed,Pass,Postman
+TC-007,GET,/products/:id,Retrieve deleted product,404; Product not found,Both named assertions passed,Pass,Postman
+TC-008,POST,/products,Reject negative price,400; Invalid price,Both named assertions passed,Pass,Postman
+TC-009,GET,/products,Return product list,200; items array; total greater than 0,Local run passed,Pass,Playwright
+TC-010,POST,/products,Create valid product,201; ID and matching fields,Local run passed,Pass,Playwright
+TC-011,POST,/products,Reject price -1,400; Invalid price,Local run passed,Pass,Playwright
+TC-012,POST,/products,Reject boundary price 0,400; Invalid price,Local run passed,Pass,Playwright
+TC-013,POST,/products,Reject price -80,400; Invalid price,Local run passed,Pass,Playwright
+TC-014,PATCH,/products/:id,Reject negative stock and preserve data (BUG-001),400; Invalid stock; unchanged stock after GET,Local run passed,Pass,Playwright
+TC-015,CRUD,/products; /products/:id,Complete product lifecycle,201; 200; 200; 204; 404 with data checks,Local run passed,Pass,Playwright
