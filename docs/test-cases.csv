@@ -1,0 +1,4 @@
+id,method,endpoint,scenario,expected,actual,status
+TC-001,GET,/products,List all products,200 and paginated items,,Not run
+TC-002,POST,/products,Create product with valid input,201 and correct stored data,,Not run
+TC-003,GET,/products/999,Retrieve unknown product,404 and error body,,Not run
